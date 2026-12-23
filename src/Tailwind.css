@@ -1,0 +1,106 @@
+@import url("https://fonts.googleapis.com/css2?family=Kalam:wght@700&display=swap");
+@import "tailwindcss/theme.css";
+@import "tailwindcss/utilities.css";
+
+@theme {
+  --font-hand: "Kalam", cursive;
+
+  --animate-car-drive: car-drive 2.6s both;
+  --animate-car-spin: car-spin 2.6s linear both;
+  --animate-appear: appear 0.8s ease-out both;
+  --animate-smoke: smoke 1s ease-out infinite;
+  --animate-mist: mist 3.6s ease both;
+  --animate-slide-in: slide-in 0.7s ease-out both;
+  --animate-bob: bob 1.2s ease-in-out infinite alternate;
+  --animate-focus: focus-in 1.1s ease-out 2.1s both;
+  --animate-fade-out: fade-out 0.4s ease both;
+  --animate-rise: rise 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-draw: draw 0.7s ease 1.3s both;
+  --animate-marquee-left: marquee 80s linear infinite;
+  --animate-marquee-right: marquee 80s linear infinite reverse;
+
+  @keyframes marquee { to { transform: translateX(-50%); } }
+
+  @keyframes car-drive {
+    0% { transform: translateX(110vw); animation-timing-function: cubic-bezier(0.15, 0.8, 0.3, 1); }
+    26.9% { transform: none; }
+    65.4% { transform: none; animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.4); }
+    100% { transform: translateX(-120vw); }
+  }
+  @keyframes car-spin {
+    26.9%, 65.4% { transform: rotate(-720deg); }
+    100% { transform: rotate(-1440deg); }
+  }
+  @keyframes appear { from { opacity: 0; filter: blur(12px); } to { opacity: 1; filter: blur(0); } }
+  @keyframes smoke {
+    0% { opacity: 0.7; transform: translate(0, 0) scale(0.4); }
+    100% { opacity: 0; transform: translate(230%, -130%) scale(2.8); }
+  }
+  @keyframes mist {
+    0% { opacity: 0; transform: scale(0.5); }
+    30% { opacity: 1; }
+    100% { opacity: 0.5; transform: scale(1.2); }
+  }
+  @keyframes slide-in {
+    from { opacity: 0; transform: translateX(var(--from)); filter: blur(12px); }
+    to { opacity: 1; transform: none; filter: blur(0); }
+  }
+  @keyframes bob { to { transform: translateY(-8px); } }
+  @keyframes focus-in {
+    from { opacity: 0; filter: blur(18px); transform: scale(0.94); }
+    to { opacity: 1; filter: blur(0); transform: none; }
+  }
+  @keyframes fade-out { to { opacity: 0; } }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(70px); filter: blur(10px); }
+    to { opacity: 1; transform: none; filter: blur(0); }
+  }
+  @keyframes draw {
+    from { stroke-dashoffset: 1; opacity: 0; }
+    1% { opacity: 1; }
+    to { stroke-dashoffset: 0; }
+  }
+}
+
+h1 { font-size: clamp(2rem, 4vw, 3.2rem) !important; }
+h2 { font-size: clamp(1.6rem, 3vw, 2.4rem) !important; }
+h3 { font-size: 1.2rem !important; }
+
+h1, h2, h3, .font-hand {
+  font-weight: 400 !important;
+}
+.red-mark {
+  padding: 0 0.15em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 20' preserveAspectRatio='none'%3E%3Cpath fill='%23e30613' fill-opacity='.35' d='M3 13C40 4 120 1 180 3C230 4 275 6 297 9C300 12 292 17 280 16C200 12 90 14 12 19C3 20 0 16 3 13Z'/%3E%3C/svg%3E")
+    no-repeat left 90% / 100% 0.38em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+/* side space for the header and footer on phones */
+@media (max-width: 640px) {
+  header,
+  footer {
+    box-sizing: border-box !important;
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+}
+/* white mobile menu panel */
+.mobile-sidebar {
+  background: #ffffff !important;
+}
+.mobile-sidebar .nav-links a,
+.mobile-sidebar .dropdown > button,
+.mobile-sidebar-close {
+  color: #101d3d !important;
+}
+.mobile-sidebar .dropdown-menu {
+  background: #f8fafc !important;
+}
+.mobile-sidebar .dropdown-menu a {
+  color: #475569 !important;
+}
+.mobile-sidebar .nav-links a:hover,
+.mobile-sidebar .dropdown > button:hover {
+  color: #e30613 !important;
+}

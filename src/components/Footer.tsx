@@ -3,7 +3,7 @@ import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { AppLink } from "./Link";
 export function Footer() {
   return (
-    <footer className="site-footer">
+    <footer className="site-footer m-0! mb-0! rounded-t-[32px]! pt-14! md:rounded-t-[64px]! md:pt-20!">
       <div className="container footer-grid">
         <div>
           <img

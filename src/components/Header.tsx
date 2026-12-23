@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
-import { companyLinks, platformLinks, solutionLinks } from "../data/navigation";
+import { companyLinks, industryLinks, moduleLinks } from "../data/navigation";
 import { AppLink } from "./Link";
 
 function Brand() {
@@ -17,7 +17,7 @@ function Dropdown({
   onToggle,
 }: {
   label: string;
-  items: typeof platformLinks;
+  items: typeof moduleLinks;
   expanded: boolean;
   onToggle: () => void;
 }) {
@@ -61,6 +61,21 @@ export function Header() {
     return () => document.removeEventListener("mousedown", closeMenus);
   }, []);
 
+  // the breadcrumb asks the header to open one of its dropdowns
+  useEffect(() => {
+    const openFromBreadcrumb = (event: Event) => {
+      const name = (event as CustomEvent<string>).detail;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      // on phones the menu lives in the side panel, so open that first
+      const burger = headerRef.current?.querySelector(".mobile-menu");
+      const onPhone = burger ? getComputedStyle(burger).display !== "none" : false;
+      if (onPhone) setOpen(true);
+      setActiveDropdown(name);
+    };
+    window.addEventListener("autobook:open-menu", openFromBreadcrumb);
+    return () => window.removeEventListener("autobook:open-menu", openFromBreadcrumb);
+  }, []);
+
   useEffect(() => {
     document.body.classList.toggle("nav-sidebar-open", open);
     return () => document.body.classList.remove("nav-sidebar-open");
@@ -77,19 +92,20 @@ export function Header() {
 
   const navMenu = (
     <>
+      <AppLink route="platform">Platform</AppLink>
       <Dropdown
-        label="Platform"
-        items={platformLinks}
-        expanded={activeDropdown === "platform"}
-        onToggle={() => toggleDropdown("platform")}
+        label="Modules"
+        items={moduleLinks}
+        expanded={activeDropdown === "modules"}
+        onToggle={() => toggleDropdown("modules")}
       />
       <Dropdown
-        label="Solutions"
-        items={solutionLinks}
-        expanded={activeDropdown === "solutions"}
-        onToggle={() => toggleDropdown("solutions")}
+        label="Industries"
+        items={industryLinks}
+        expanded={activeDropdown === "industries"}
+        onToggle={() => toggleDropdown("industries")}
       />
-      <AppLink route="integrations">Integrations</AppLink>
+      
       <AppLink route="pricing">Pricing</AppLink>
       <Dropdown
         label="Company"
@@ -97,14 +113,12 @@ export function Header() {
         expanded={activeDropdown === "company"}
         onToggle={() => toggleDropdown("company")}
       />
-      <AppLink route="contact" className="button nav-cta sidebar-cta shadow-none">
-        Book a demo <ArrowRight size={15} />
-      </AppLink>
+
     </>
   );
 
   return (
-    <header className="site-header" ref={headerRef}>
+    <header className="site-header rounded-b-[24px]! md:rounded-b-[40px]!" ref={headerRef}>
       <nav className="container nav" aria-label="Main">
         <Brand />
         <div
