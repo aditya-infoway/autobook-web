@@ -322,42 +322,6 @@ export function CarDealershipPage() {
     <div className="bg-white text-[#0b1630]">
       {/* Breadcrumb bar */}
 
-      <nav
-        aria-label="Breadcrumb"
-        className="border-0 border-b border-solid border-slate-200 bg-slate-100 px-4 py-2"
-      >
-        <ol className="m-0 mx-auto flex max-w-6xl list-none flex-nowrap items-center gap-0 p-0 sm:gap-1">
-          <li>
-            <AppLink
-              route="home"
-              className="flex items-center gap-1.5 whitespace-nowrap rounded-xl px-1 py-1 text-xs font-bold text-[#101d3d] no-underline transition hover:bg-slate-200 sm:gap-2 sm:px-2 sm:text-sm"
-            >
-              <span className="grid size-7 place-items-center rounded-full bg-[#003399] text-white sm:size-8">
-                <House size={16} />
-              </span>
-              Home
-            </AppLink>
-          </li>
-          <li aria-hidden="true" className="text-slate-300">
-            <ChevronRight size={16} />
-          </li>
-          <li className="flex items-center gap-1 whitespace-nowrap px-1 py-1 text-xs font-bold text-[#101d3d] sm:gap-2 sm:px-2 sm:text-sm">
-            <Building2 size={16} className="text-slate-400" />
-            Industries
-          </li>
-          <li aria-hidden="true" className="text-slate-300">
-            <ChevronRight size={16} />
-          </li>
-          <li
-            aria-current="page"
-            className="flex items-center gap-1 whitespace-nowrap px-1 py-1 text-xs font-bold text-[#003399] sm:gap-2 sm:px-2 sm:text-sm"
-          >
-            <Car size={16} />
-            Car Dealership
-          </li>
-        </ol>
-      </nav>
-
      {/* 1. HERO — WHITE (STATIC IMAGE, NO SLIDER) */}
       <section ref={hero.ref} className="overflow-hidden bg-white px-4 py-12 md:py-20">
         <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-14">
@@ -1326,17 +1290,17 @@ export function CarDealershipPage() {
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center gap-3">
+              <div className="flex flex-nowrap items-center gap-2 sm:gap-3">
                 <AppLink
                   route="contact"
-                  className="group inline-flex items-center gap-2 rounded-xl bg-[#e30613] px-7 py-3.5 text-sm font-bold text-white! no-underline transition duration-200 hover:-translate-y-0.5 hover:bg-[#c80510]"
+                  className="group inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-[#e30613] px-3.5 py-3 text-xs font-bold text-white! no-underline transition duration-200 hover:-translate-y-0.5 hover:bg-[#c80510] sm:gap-2 sm:px-7 sm:py-3.5 sm:text-sm"
                 >
                   Book a free demo
-                  <ArrowRight size={16} className="transition duration-200 group-hover:translate-x-1" />
+                  <ArrowRight className="h-3.5 w-3.5 shrink-0 transition duration-200 group-hover:translate-x-1 sm:h-4 sm:w-4" />
                 </AppLink>
                 <AppLink
                   route="platform"
-                  className="inline-flex items-center gap-2 rounded-xl border border-solid border-white/25 bg-[#122245] px-6 py-3.5 text-sm font-bold text-white! no-underline transition duration-200 hover:border-white"
+                  className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-solid border-white/25 bg-[#122245] px-3.5 py-3 text-xs font-bold text-white! no-underline transition duration-200 hover:border-white sm:gap-2 sm:px-6 sm:py-3.5 sm:text-sm"
                 >
                   Explore platform
                 </AppLink>

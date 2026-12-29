@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
+
 import {
   ArrowRight,
   Building2,
@@ -129,6 +130,7 @@ function Mark({ children }: { children: ReactNode }) {
 
 export function SecurityPage() {
   const [open, setOpen] = useState<number | null>(0);
+  const [heroImgMissing, setHeroImgMissing] = useState(false);
 
   return (
     <div className="bg-white text-[#0b1630]">
@@ -137,47 +139,18 @@ export function SecurityPage() {
           0% { transform: scale(0.6); opacity: 0.55; }
           100% { transform: scale(1.5); opacity: 0; }
         }
+        @keyframes heroFloat {
+          0%, 100% { transform: translateY(0px); }
+          50% { transform: translateY(-6px); }
+        }
         .shield-ring { animation: shieldPulse 3s ease-out infinite; }
-        @media (prefers-reduced-motion: reduce) { .shield-ring { animation: none; opacity: 0.2; } }
+        .hero-float { animation: heroFloat 4.5s ease-in-out infinite; }
+        @media (prefers-reduced-motion: reduce) {
+          .shield-ring, .hero-float { animation: none; opacity: 0.2; }
+        }
       `}</style>
 
-      {/* breadcrumb: a gray bar under the header, with icons */}
-      <nav
-        aria-label="Breadcrumb"
-        className="border-0 border-b border-solid border-slate-200 bg-slate-100 px-4 py-2"
-      >
-        <ol className="m-0 mx-auto flex max-w-6xl list-none flex-nowrap items-center gap-0 p-0 sm:gap-1">
-          <li>
-            <AppLink
-              route="home"
-              className="flex items-center gap-1.5 whitespace-nowrap rounded-xl px-1 py-1 text-xs font-bold text-[#101d3d] no-underline transition hover:bg-slate-200 sm:gap-2 sm:px-2 sm:text-sm"
-            >
-              <span className="grid size-7 place-items-center rounded-full bg-[#003399] text-white sm:size-8">
-                <House size={16} />
-              </span>
-              Home
-            </AppLink>
-          </li>
-          <li aria-hidden="true" className="text-slate-300">
-            <ChevronRight size={16} />
-          </li>
-          <li className="flex items-center gap-1 whitespace-nowrap px-1 py-1 text-xs font-bold text-[#101d3d] sm:gap-2 sm:px-2 sm:text-sm">
-            <Building2 size={16} className="text-slate-400" />
-            Company
-          </li>
-          <li aria-hidden="true" className="text-slate-300">
-            <ChevronRight size={16} />
-          </li>
-          <li
-            aria-current="page"
-            className="flex items-center gap-1 whitespace-nowrap px-1 py-1 text-xs font-bold text-[#003399] sm:gap-2 sm:px-2 sm:text-sm"
-          >
-            <ShieldCheck size={16} />
-            Security
-          </li>
-        </ol>
-      </nav>
-
+      
       {/* 1. HERO — white */}
       <section className="bg-white px-4 py-14 md:py-20">
         <div className="mx-auto grid max-w-5xl items-center gap-10 md:grid-cols-[1.1fr_0.9fr]">
@@ -210,24 +183,34 @@ export function SecurityPage() {
             </div>
           </Reveal>
 
-          {/* shield with pulsing rings */}
-          <div className="relative mx-auto grid size-56 place-items-center sm:size-64">
-            <span className="shield-ring absolute inset-6 rounded-full border-2 border-solid border-[#e30613]" />
-            <span className="shield-ring absolute inset-6 rounded-full border-2 border-solid border-[#e30613]" style={{ animationDelay: "1s" }} />
-            <span className="shield-ring absolute inset-6 rounded-full border-2 border-solid border-[#e30613]" style={{ animationDelay: "2s" }} />
-            <span className="relative grid size-28 place-items-center rounded-3xl bg-[#0b1630] text-white shadow-xl shadow-slate-900/20 sm:size-32">
-              <ShieldCheck size={52} />
-            </span>
-            <span className="absolute left-0 top-6 grid size-11 place-items-center rounded-2xl border border-solid border-slate-200 bg-white text-[#e30613] shadow-sm">
-              <Lock size={18} />
-            </span>
-            <span className="absolute bottom-6 right-0 grid size-11 place-items-center rounded-2xl border border-solid border-slate-200 bg-white text-[#e30613] shadow-sm">
-              <Smartphone size={18} />
-            </span>
-            <span className="absolute right-2 top-2 grid size-10 place-items-center rounded-2xl border border-solid border-slate-200 bg-white text-[#0b1630] shadow-sm">
-              <KeyRound size={16} />
-            </span>
-          </div>
+          {!heroImgMissing ? (
+            <div className="hero-float mx-auto w-full max-w-md">
+              <img
+                src="/security-hero.png"
+                alt="Dealership data security dashboard and permissions"
+                onError={() => setHeroImgMissing(true)}
+                className="h-auto w-full rounded-2xl object-contain"
+              />
+            </div>
+          ) : (
+            <div className="relative mx-auto grid size-56 place-items-center sm:size-64">
+              <span className="shield-ring absolute inset-6 rounded-full border-2 border-solid border-[#e30613]" />
+              <span className="shield-ring absolute inset-6 rounded-full border-2 border-solid border-[#e30613]" style={{ animationDelay: "1s" }} />
+              <span className="shield-ring absolute inset-6 rounded-full border-2 border-solid border-[#e30613]" style={{ animationDelay: "2s" }} />
+              <span className="relative grid size-28 place-items-center rounded-3xl bg-[#0b1630] text-white shadow-xl shadow-slate-900/20 sm:size-32">
+                <ShieldCheck size={52} />
+              </span>
+              <span className="absolute left-0 top-6 grid size-11 place-items-center rounded-2xl border border-solid border-slate-200 bg-white text-[#e30613] shadow-sm">
+                <Lock size={18} />
+              </span>
+              <span className="absolute bottom-6 right-0 grid size-11 place-items-center rounded-2xl border border-solid border-slate-200 bg-white text-[#e30613] shadow-sm">
+                <Smartphone size={18} />
+              </span>
+              <span className="absolute right-2 top-2 grid size-10 place-items-center rounded-2xl border border-solid border-slate-200 bg-white text-[#0b1630] shadow-sm">
+                <KeyRound size={16} />
+              </span>
+            </div>
+          )}
         </div>
       </section>
 

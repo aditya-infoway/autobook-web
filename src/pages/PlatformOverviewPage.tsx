@@ -137,10 +137,10 @@ const benefits: [LucideIcon, string, string][] = [
 type ModuleTab = { name: string; icon: LucideIcon; route: RouteKey; line: string; points: string[]; image: string };
 const moduleTabs: ModuleTab[] = [
   { name: "Sales & CRM", icon: Users, route: "mod-sales-crm", line: "From the first enquiry to the delivery handover.", points: ["Lead capture with source and follow-up date", "Test drive and demo scheduling", "Quotations, booking and delivery tracking", "Exchange and finance requests on the same lead"], image: "/brands/XUVcar.avif" },
-  { name: "Purchase & Inventory", icon: Package, route: "mod-purchase-inventory", line: "Know exactly what is in the yard and what is coming.", points: ["Stock by model, variant and colour", "Purchase orders and supplier follow-up", "Branch-to-branch stock transfers", "Ageing stock alerts"], image: "/brands/commercialimage.jpg" },
+  { name: "Purchase & Inventory", icon: Package, route: "mod-purchase-inventory", line: "Know exactly what is in the yard and what is coming.", points: ["Stock by model, variant and colour", "Purchase orders and supplier follow-up", "Branch-to-branch stock transfers", "Ageing stock alerts"], image: "/brands/commercial-image.png" },
   { name: "Finance & Banking", icon: Landmark, route: "mod-finance-banking", line: "Receipts, loans and accounts without the paperwork chase.", points: ["Customer receipts and refunds", "Loan file and bank approval status", "GST invoices and ledgers", "Bank reconciliation"], image: "/brands/EVcarimage.webp" },
   { name: "Service & Workshop", icon: Wrench, route: "mod-service-workshop", line: "Keep every job card moving and every customer informed.", points: ["Appointments and job cards", "Bay and technician planning", "Parts requests and estimates", "Service reminders for returning customers"], image: "/brands/TwoWheeler.jpg" },
-  { name: "Vehicle & Gate", icon: Truck, route: "mod-vehicle-gate", line: "Every vehicle in and out of the yard is recorded.", points: ["Gate in and gate out entries", "Test drive and delivery gate passes", "Vehicle location in the yard", "Document checks before release"], image: "/brands/commercialimage.jpg" },
+  { name: "Vehicle & Gate", icon: Truck, route: "mod-vehicle-gate", line: "Every vehicle in and out of the yard is recorded.", points: ["Gate in and gate out entries", "Test drive and delivery gate passes", "Vehicle location in the yard", "Document checks before release"], image: "/brands/commercial-image.png" },
   { name: "HR & Payroll", icon: Building2, route: "mod-hr-payroll", line: "Your people, targets and salaries in one place.", points: ["Attendance and leave", "Sales targets and incentives", "Salary and pay slips", "Employee records for every branch"], image: "/brands/XUVcar.avif" },
 ];
 
@@ -238,35 +238,7 @@ export function PlatformOverviewPage() {
         }
       `}</style>
 
-      {/* breadcrumb: a gray bar under the header, with icons */}
-      <nav
-        aria-label="Breadcrumb"
-        className="border-0 border-b border-solid border-slate-200 bg-slate-100 px-4 py-2"
-      >
-        <ol className="m-0 mx-auto flex max-w-6xl list-none flex-nowrap items-center gap-0 p-0 sm:gap-1">
-          <li>
-            <AppLink
-              route="home"
-              className="flex items-center gap-1.5 whitespace-nowrap rounded-xl px-1 py-1 text-xs font-bold text-[#101d3d] no-underline transition hover:bg-slate-200 sm:gap-2 sm:px-2 sm:text-sm"
-            >
-              <span className="grid size-7 place-items-center rounded-full bg-[#003399] text-white sm:size-8">
-                <House size={16} />
-              </span>
-              Home
-            </AppLink>
-          </li>
-          <li aria-hidden="true" className="text-slate-300">
-            <ChevronRight size={16} />
-          </li>
-          <li
-            aria-current="page"
-            className="flex items-center gap-1 whitespace-nowrap px-1 py-1 text-xs font-bold text-[#003399] sm:gap-2 sm:px-2 sm:text-sm"
-          >
-            <Layers size={16} />
-            Platform
-          </li>
-        </ol>
-      </nav>
+     
       {/* 1. HERO — WHITE (CENTERED TEXT + PICTURE COLLAGE) */}
       <section ref={hero.ref} className="bg-white px-4 py-12 md:py-20">
         <div className="mx-auto max-w-4xl text-center">
@@ -963,17 +935,17 @@ export function PlatformOverviewPage() {
           <p className="m-0! mx-auto! mt-3! max-w-lg text-sm leading-6 text-slate-300! sm:text-base!">
             A short walkthrough with your own workflow. No jargon, no pressure.
           </p>
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+          <div className="mt-7 flex flex-nowrap items-center justify-center gap-2 sm:gap-3">
             <AppLink
               route="contact"
-              className="group inline-flex items-center gap-2 rounded-full bg-[#e30613] px-8 py-3.5 text-sm font-bold text-white! no-underline transition duration-200 hover:-translate-y-0.5 hover:bg-[#c80510]"
+              className="group inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-[#e30613] px-4 py-3 text-xs font-bold text-white! no-underline transition duration-200 hover:-translate-y-0.5 hover:bg-[#c80510] sm:gap-2 sm:px-8 sm:py-3.5 sm:text-sm"
             >
               Book a free demo
-              <ArrowRight size={16} className="transition duration-200 group-hover:translate-x-1" />
+              <ArrowRight className="h-3.5 w-3.5 shrink-0 transition duration-200 group-hover:translate-x-1 sm:h-4 sm:w-4" />
             </AppLink>
             <AppLink
               route="pricing"
-              className="inline-flex items-center gap-2 rounded-full border border-solid border-white/25 bg-transparent px-7 py-3.5 text-sm font-bold text-white! no-underline transition duration-200 hover:border-white"
+              className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-solid border-white/25 bg-transparent px-4 py-3 text-xs font-bold text-white! no-underline transition duration-200 hover:border-white sm:gap-2 sm:px-7 sm:py-3.5 sm:text-sm"
             >
               See pricing
             </AppLink>

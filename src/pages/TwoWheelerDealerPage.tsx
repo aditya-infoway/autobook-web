@@ -427,44 +427,7 @@ export function TwoWheelerDealerPage() {
 
   return (
     <div className="bg-white text-[#0b1630]">
-      {/* Breadcrumb bar */}
-
-      <nav
-        aria-label="Breadcrumb"
-        className="border-0 border-b border-solid border-slate-200 bg-slate-100 px-4 py-2"
-      >
-        <ol className="m-0 mx-auto flex max-w-6xl list-none flex-nowrap items-center gap-0 p-0 sm:gap-1">
-          <li>
-            <AppLink
-              route="home"
-              className="flex items-center gap-1.5 whitespace-nowrap rounded-xl px-1 py-1 text-xs font-bold text-[#101d3d] no-underline transition hover:bg-slate-200 sm:gap-2 sm:px-2 sm:text-sm"
-            >
-              <span className="grid size-7 place-items-center rounded-full bg-[#003399] text-white sm:size-8">
-                <House size={16} />
-              </span>
-              Home
-            </AppLink>
-          </li>
-          <li aria-hidden="true" className="text-slate-300">
-            <ChevronRight size={16} />
-          </li>
-          <li className="flex items-center gap-1 whitespace-nowrap px-1 py-1 text-xs font-bold text-[#101d3d] sm:gap-2 sm:px-2 sm:text-sm">
-            <Building2 size={16} className="text-slate-400" />
-            Industries
-          </li>
-          <li aria-hidden="true" className="text-slate-300">
-            <ChevronRight size={16} />
-          </li>
-          <li
-            aria-current="page"
-            className="flex items-center gap-1 whitespace-nowrap px-1 py-1 text-xs font-bold text-[#003399] sm:gap-2 sm:px-2 sm:text-sm"
-          >
-            <Bike size={16} />
-            Two Wheeler Dealer
-          </li>
-        </ol>
-      </nav>
-
+      
       {/* 1. HERO — WHITE (COPY + 2x2 PERKS LEFT, CLEAN PHOTO + STATS RIGHT) */}
       <section ref={hero.ref} className="bg-white px-4 py-12 md:py-20">
         <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[1fr_1fr] lg:gap-14">
@@ -520,7 +483,7 @@ export function TwoWheelerDealerPage() {
             style={{ transitionDelay: "0.14s" }}
             className={`order-1 w-full lg:order-2 ${rise(hero.seen)}`}
           >
-                        {/* big bike on a soft orange circle, breaking out of the circle */}
+            {/* big bike on a soft orange circle, breaking out of the circle */}
             <div className="relative mx-auto max-w-2xl py-6 sm:py-10">
               {/* background shapes (mirrored: circle on the left side) */}
               <span aria-hidden="true" className="absolute left-1/2 top-1/2 block aspect-square w-[78%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-orange-100" />

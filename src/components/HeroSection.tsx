@@ -44,7 +44,6 @@ export function HeroSection({ phase }: { phase: HeroPhase }) {
                             <path d="M3 8 C 55 2, 120 11, 197 5" strokeLinecap="round" />
                         </svg>
                     </span>
-                    <span className="text-[#e30613]">.</span>
                 </p>
 
                 <p className={`mx-auto mb-0 mt-7 max-w-2xl text-lg leading-relaxed text-slate-600 ${rise}`} style={delay(0.3)}>
@@ -52,12 +51,18 @@ export function HeroSection({ phase }: { phase: HeroPhase }) {
                     everything with a fast, secure and easy-to-use system.
                 </p>
 
-                <div className={`relative mt-8 flex flex-wrap items-center justify-center gap-4 ${rise}`} style={delay(0.4)}>
-                    <AppLink route="contact" className="inline-flex items-center gap-2 rounded-lg bg-[#e30613] px-8 py-4 font-bold text-white no-underline hover:bg-[#c00510]">
-                        Book a free demo <ArrowRight size={17} />
+                <div className={`relative mt-8 flex flex-nowrap items-center justify-center gap-2 sm:gap-4 ${rise}`} style={delay(0.4)}>
+                    <AppLink
+                        route="contact"
+                        className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-[#e30613] px-3 py-3 text-[11px] font-bold text-white no-underline hover:bg-[#c00510] min-[400px]:text-xs sm:gap-2 sm:px-8 sm:py-4 sm:text-base"
+                    >
+                        Book a free demo <ArrowRight className="h-3.5 w-3.5 shrink-0 sm:h-[17px] sm:w-[17px]" />
                     </AppLink>
-                    <AppLink route="platform" className="inline-flex items-center gap-2 rounded-lg bg-slate-100 px-8 py-4 font-bold text-[#003399] no-underline hover:bg-slate-200">
-                        Explore the platform <ArrowRight size={16} />
+                    <AppLink
+                        route="platform"
+                        className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-slate-100 px-3 py-3 text-[11px] font-bold text-[#003399] no-underline hover:bg-slate-200 min-[400px]:text-xs sm:gap-2 sm:px-8 sm:py-4 sm:text-base"
+                    >
+                        Explore the platform <ArrowRight className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
                     </AppLink>
                 </div>
 

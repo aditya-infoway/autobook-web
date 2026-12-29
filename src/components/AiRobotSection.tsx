@@ -108,11 +108,17 @@ export function AiRobotSection() {
                 </span>
               ))}
             </div>
-            <div className="mt-8 flex flex-wrap gap-4">
-              <AppLink route="analytics-ai" className="inline-flex items-center gap-2 rounded-lg bg-[#e30613] px-7 py-4 font-bold text-white no-underline hover:bg-[#c00510]">
-                Discover AutoBook AI <ArrowRight size={16} />
+            <div className="mt-8 flex flex-nowrap items-center gap-2.5 sm:gap-4">
+              <AppLink
+                route="analytics-ai"
+                className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-[#e30613] px-3.5 py-3 text-xs font-bold text-white no-underline hover:bg-[#c00510] sm:gap-2 sm:px-7 sm:py-4 sm:text-base"
+              >
+                Discover AutoBook AI <ArrowRight className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
               </AppLink>
-              <AppLink route="contact" className="inline-flex items-center rounded-lg bg-white/10 px-7 py-4 font-bold text-white no-underline hover:bg-white/20">
+              <AppLink
+                route="contact"
+                className="inline-flex items-center justify-center whitespace-nowrap rounded-lg bg-white/10 px-3.5 py-3 text-xs font-bold text-white no-underline hover:bg-white/20 sm:px-7 sm:py-4 sm:text-base"
+              >
                 Book a demo
               </AppLink>
             </div>

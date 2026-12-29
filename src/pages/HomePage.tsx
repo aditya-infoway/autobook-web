@@ -24,6 +24,7 @@ import {
   CalendarCheck,
   FileText,
 } from "lucide-react";
+
 import { brandLogos } from "../data/navigation";
 import { AppLink } from "../components/Link";
 import { CarIntro, introSkipped, type HeroPhase } from "../components/CarIntro";
@@ -374,21 +375,24 @@ function ResultsCounter() {
 // put your WhatsApp number here: country code + number, without "+" or spaces
 const ENQUIRY_WHATSAPP = "91XXXXXXXXXX";
 
-const fieldClass =
-  "box-border w-full rounded-xl border border-solid border-slate-200 bg-slate-50 py-3 pl-11 pr-4 text-sm text-[#101d3d] outline-none transition focus:border-[#e30613] focus:bg-white";
-
 const enquiryPoints = [
   [MonitorPlay, "Free product demo", "See AutoBook working for your own showroom"],
   [LayoutGrid, "Right modules for you", "Guidance on CRM, ERP, Workshop and HRMS"],
   [GraduationCap, "Setup and training", "Our team helps your staff get started"],
 ] as const;
 
-// input / select / textarea with an icon on the left
-function Field({ icon: Icon, wide = false, top = false, children }: { icon: typeof User; wide?: boolean; top?: boolean; children: React.ReactNode }) {
+// label above, icon inside the box on the left
+const labelFieldClass =
+  "box-border w-full min-w-0 rounded-xl border border-solid border-slate-200 bg-slate-50 py-3 pl-11 pr-4 text-sm text-[#101d3d] outline-none transition focus:border-[#e30613] focus:bg-white";
+
+function LabeledField({ icon: Icon, label, wide = false, top = false, children }: { icon: typeof User; label: string; wide?: boolean; top?: boolean; children: React.ReactNode }) {
   return (
-    <label className={`relative block ${wide ? "sm:col-span-2" : ""}`}>
-      <Icon size={18} className={`pointer-events-none absolute left-4 text-[#e30613] ${top ? "top-4" : "top-1/2 -translate-y-1/2"}`} />
-      {children}
+    <label className={`grid gap-1.5 ${wide ? "sm:col-span-2" : ""}`}>
+      <span className="text-xs font-bold text-slate-700">{label}</span>
+      <span className="relative block">
+        <Icon size={18} className={`pointer-events-none absolute left-4 text-[#e30613] ${top ? "top-3.5" : "top-1/2 -translate-y-1/2"}`} />
+        {children}
+      </span>
     </label>
   );
 }
@@ -456,30 +460,30 @@ function EnquirySection() {
               <Send size={24} />
             </span>
 
-            <Field icon={User}>
-              <input name="name" required autoComplete="name" aria-label="Your name" placeholder="Your name *" className={fieldClass} />
-            </Field>
-            <Field icon={Phone}>
-              <input name="mobile" required type="tel" inputMode="numeric" pattern="[6-9][0-9]{9}" maxLength={10} title="Enter a 10-digit mobile number" autoComplete="tel-national" aria-label="Mobile number" placeholder="Mobile number *" className={fieldClass} />
-            </Field>
-            <Field icon={Building2}>
-              <input name="dealership" required autoComplete="organization" aria-label="Dealership name" placeholder="Dealership name *" className={fieldClass} />
-            </Field>
-            <Field icon={MapPin}>
-              <input name="city" required autoComplete="address-level2" aria-label="City" placeholder="City *" className={fieldClass} />
-            </Field>
-            <Field icon={LayoutGrid} wide>
-              <select name="module" aria-label="Interested module" className={fieldClass}>
+            <LabeledField icon={User} label="Your name *">
+              <input name="name" required autoComplete="name" placeholder="Your name" className={labelFieldClass} />
+            </LabeledField>
+            <LabeledField icon={Phone} label="Mobile number *">
+              <input name="mobile" required type="tel" inputMode="numeric" pattern="[6-9][0-9]{9}" maxLength={10} title="Enter a 10-digit mobile number" autoComplete="tel-national" placeholder="10-digit mobile number" className={labelFieldClass} />
+            </LabeledField>
+            <LabeledField icon={Building2} label="Dealership name *">
+              <input name="dealership" required autoComplete="organization" placeholder="Dealership name" className={labelFieldClass} />
+            </LabeledField>
+            <LabeledField icon={MapPin} label="City *">
+              <input name="city" required autoComplete="address-level2" placeholder="City" className={labelFieldClass} />
+            </LabeledField>
+            <LabeledField icon={LayoutGrid} label="Interested module" wide>
+              <select name="module" className={labelFieldClass}>
                 <option>All modules</option>
                 <option>CRM</option>
                 <option>ERP</option>
                 <option>Workshop</option>
                 <option>HRMS</option>
               </select>
-            </Field>
-            <Field icon={MessageSquare} wide top>
-              <textarea name="message" rows={4} aria-label="Message" placeholder="Your message (optional)" className={`${fieldClass} resize-y font-[inherit]`} />
-            </Field>
+            </LabeledField>
+            <LabeledField icon={MessageSquare} label="Your message (optional)" wide top>
+              <textarea name="message" rows={4} placeholder="Tell us what you need" className={`${labelFieldClass} resize-y font-[inherit]`} />
+            </LabeledField>
 
             <button type="submit" className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border-0 bg-[#e30613] px-6 py-4 text-sm font-bold text-white transition duration-300 hover:-translate-y-1 hover:shadow-lg sm:col-span-2">
               <MessageCircle size={18} /> Send enquiry on WhatsApp

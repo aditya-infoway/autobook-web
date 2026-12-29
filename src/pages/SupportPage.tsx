@@ -154,30 +154,7 @@ export function SupportPage() {
 
   return (
     <div className="bg-white text-[#0b1630]">
-      {/* breadcrumb: a gray bar under the header, with icons */}
-      <nav aria-label="Breadcrumb" className="border-0 border-b border-solid border-slate-200 bg-[#f4f5f8]! px-4 py-2">
-        <ol className="m-0 mx-auto flex max-w-6xl list-none flex-nowrap items-center gap-0 p-0 sm:gap-1">
-          <li>
-            <AppLink
-              route="home"
-              className="flex items-center gap-1.5 whitespace-nowrap rounded-xl px-1 py-1 text-xs font-bold text-[#0b1630] no-underline transition hover:bg-slate-200 sm:gap-2 sm:px-2 sm:text-sm"
-            >
-              <span className="grid size-7 place-items-center rounded-full bg-[#0b1630] text-white sm:size-8">
-                <House size={16} />
-              </span>
-              Home
-            </AppLink>
-          </li>
-          <li aria-hidden="true" className="text-slate-300">
-            <ChevronRight size={16} />
-          </li>
-          <li className="flex items-center gap-1 whitespace-nowrap px-1 py-1 text-xs font-bold text-[#0b1630] sm:gap-2 sm:px-2 sm:text-sm">
-            <Headphones size={16} className="text-[#e30613]" />
-            Help and support
-          </li>
-        </ol>
-      </nav>
-
+      
       {/* 1. HERO — white */}
       <section className="bg-white px-4 py-14 md:py-20">
         <div className="mx-auto max-w-3xl text-center">
