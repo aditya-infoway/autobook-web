@@ -69,7 +69,7 @@ export function HeroSection({ phase }: { phase: HeroPhase }) {
                 <div className={`mt-6 inline-flex flex-wrap items-center justify-center gap-3 rounded-full border border-slate-200 px-5 py-3 text-sm text-slate-600 shadow-lg ${rise}`} style={delay(0.5)}>
                     <Check size={16} className="text-emerald-600" />
                     <span>
-                        <b className="text-[#101d3d]">50+</b> businesses trust AutoBook
+                        <b className="text-[#101d3d]">73+</b> businesses trust AutoBook
                     </span>
                     <span className="text-slate-300">|</span>
                     <span>

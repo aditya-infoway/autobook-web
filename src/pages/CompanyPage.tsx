@@ -247,9 +247,8 @@ function Reveal({ from, children }: { from: "left" | "right"; children: ReactNod
   return (
     <div
       ref={ref}
-      className={`transition-all duration-700 ease-out motion-reduce:transition-none ${
-        seen ? "translate-x-0 translate-y-0 opacity-100" : `${hidden} opacity-0 motion-reduce:translate-x-0 motion-reduce:opacity-100`
-      }`}
+      className={`transition-all duration-700 ease-out motion-reduce:transition-none ${seen ? "translate-x-0 translate-y-0 opacity-100" : `${hidden} opacity-0 motion-reduce:translate-x-0 motion-reduce:opacity-100`
+        }`}
     >
       {children}
     </div>
@@ -373,7 +372,7 @@ export function CompanyPage() {
         }
       `}</style>
 
-      
+
       {/* 1. HERO */}
       <section className="bg-white px-4 py-14 md:py-20">
         <div className="mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-[1.1fr_0.9fr]">
@@ -464,74 +463,74 @@ export function CompanyPage() {
               className="pointer-events-none absolute inset-y-0 left-1/2 hidden w-[260px] -translate-x-1/2 md:block"
             >
               {road.d && (
-              <svg
-                viewBox={`0 0 240 ${Math.max(road.h, 10)}`}
-                preserveAspectRatio="none"
-                className="h-full w-full overflow-visible"
-              >
-                {/* Road border */}
-                <path
-                  d={road.d}
-                  fill="none"
-                  stroke="#d5dae3"
-                  strokeWidth="38"
-                  strokeLinecap="round"
-                />
-                {/* Road surface */}
-                <path
-                  d={road.d}
-                  fill="none"
-                  stroke="#eef1f6"
-                  strokeWidth="32"
-                  strokeLinecap="round"
-                />
-                {/* Center dashed lane */}
-                <path
-                  d={road.d}
-                  fill="none"
-                  stroke="#b8c0cf"
-                  strokeWidth="2.5"
-                  strokeDasharray="10 12"
-                  strokeLinecap="round"
-                />
-                {/* Blue scroll progress */}
-                <path
-                  ref={pathRef}
-                  d={road.d}
-                  fill="none"
-                  stroke="#e30613"
-                  strokeWidth="6"
-                  strokeLinecap="round"
-                  pathLength={1}
-                  strokeDasharray={1}
-                  strokeDashoffset={1 - progress}
-                  opacity={progress > 0.002 ? 1 : 0}
-                />
-
-                {/* Smooth top-view car */}
-                <g opacity={progress > 0.002 ? 1 : 0} transform={`translate(${carPos.x}, ${carPos.y}) rotate(${carPos.angle})`}>
-                  <circle r="24" fill="#fee2e2" opacity="0.8">
-                    <animate attributeName="r" values="21;28;21" dur="1.6s" repeatCount="indefinite" />
-                    <animate attributeName="opacity" values="0.9;0.35;0.9" dur="1.6s" repeatCount="indefinite" />
-                  </circle>
-                  <rect
-                    x="-16"
-                    y="-9.5"
-                    width="32"
-                    height="19"
-                    rx="7"
-                    fill="#e30613"
-                    stroke="#ffffff"
-                    strokeWidth="2.5"
+                <svg
+                  viewBox={`0 0 240 ${Math.max(road.h, 10)}`}
+                  preserveAspectRatio="none"
+                  className="h-full w-full overflow-visible"
+                >
+                  {/* Road border */}
+                  <path
+                    d={road.d}
+                    fill="none"
+                    stroke="#d5dae3"
+                    strokeWidth="38"
+                    strokeLinecap="round"
                   />
-                  {/* Windshield & roof */}
-                  <rect x="-7" y="-6.5" width="14" height="13" rx="3" fill="#ffffff" />
-                  <rect x="-3" y="-5" width="6" height="10" rx="2" fill="#fecaca" />
-                  {/* Headlights */}
-                  <rect x="12" y="-7" width="3.5" height="4" rx="1" fill="#fde047" />
-                  <rect x="12" y="3" width="3.5" height="4" rx="1" fill="#fde047" />
-                </g>
-              </svg>
+                  {/* Road surface */}
+                  <path
+                    d={road.d}
+                    fill="none"
+                    stroke="#eef1f6"
+                    strokeWidth="32"
+                    strokeLinecap="round"
+                  />
+                  {/* Center dashed lane */}
+                  <path
+                    d={road.d}
+                    fill="none"
+                    stroke="#b8c0cf"
+                    strokeWidth="2.5"
+                    strokeDasharray="10 12"
+                    strokeLinecap="round"
+                  />
+                  {/* Blue scroll progress */}
+                  <path
+                    ref={pathRef}
+                    d={road.d}
+                    fill="none"
+                    stroke="#e30613"
+                    strokeWidth="6"
+                    strokeLinecap="round"
+                    pathLength={1}
+                    strokeDasharray={1}
+                    strokeDashoffset={1 - progress}
+                    opacity={progress > 0.002 ? 1 : 0}
+                  />
+
+                  {/* Smooth top-view car */}
+                  <g opacity={progress > 0.002 ? 1 : 0} transform={`translate(${carPos.x}, ${carPos.y}) rotate(${carPos.angle})`}>
+                    <circle r="24" fill="#fee2e2" opacity="0.8">
+                      <animate attributeName="r" values="21;28;21" dur="1.6s" repeatCount="indefinite" />
+                      <animate attributeName="opacity" values="0.9;0.35;0.9" dur="1.6s" repeatCount="indefinite" />
+                    </circle>
+                    <rect
+                      x="-16"
+                      y="-9.5"
+                      width="32"
+                      height="19"
+                      rx="7"
+                      fill="#e30613"
+                      stroke="#ffffff"
+                      strokeWidth="2.5"
+                    />
+                    {/* Windshield & roof */}
+                    <rect x="-7" y="-6.5" width="14" height="13" rx="3" fill="#ffffff" />
+                    <rect x="-3" y="-5" width="6" height="10" rx="2" fill="#fecaca" />
+                    {/* Headlights */}
+                    <rect x="12" y="-7" width="3.5" height="4" rx="1" fill="#fde047" />
+                    <rect x="12" y="3" width="3.5" height="4" rx="1" fill="#fde047" />
+                  </g>
+                </svg>
               )}
             </div>
 
@@ -559,11 +558,10 @@ export function CompanyPage() {
                     <div
                       aria-hidden="true"
                       data-badge
-                      className={`absolute left-5 top-1/2 z-20 flex size-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-[#e30613] text-[10px] font-extrabold text-[#0b1630] shadow-sm md:static md:col-start-2 md:mx-auto md:size-12 md:translate-x-0 md:translate-y-0 md:text-xs transition-all duration-500 ${
-                        progress > 0.002 && curY >= (road.ys[idx] ?? Infinity) - 4
+                      className={`absolute left-5 top-1/2 z-20 flex size-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-[#e30613] text-[10px] font-extrabold text-[#0b1630] shadow-sm md:static md:col-start-2 md:mx-auto md:size-12 md:translate-x-0 md:translate-y-0 md:text-xs transition-all duration-500 ${progress > 0.002 && curY >= (road.ys[idx] ?? Infinity) - 4
                           ? "scale-110 bg-[#e30613] text-white"
                           : "bg-white"
-                      }`}
+                        }`}
                     >
                       {item.year}
                     </div>
@@ -576,76 +574,74 @@ export function CompanyPage() {
                       }
                     >
                       <Reveal from={isLeft ? "left" : "right"}>
-<article
-                        className={`rounded-2xl border p-5 text-left shadow-sm ${
-                          item.highlight
-                            ? "border-[#e30613] bg-red-50"
-                            : "border-slate-200 bg-white"
-                        }`}
-                      >
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="font-hand text-xl font-bold text-[#e30613]">
-                            {item.year}
-                          </span>
-                          <span
-                            className={`rounded-full px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider ${
-                              item.highlight
-                                ? "bg-[#e30613] text-white"
-                                : "bg-[#f4f5f8] text-[#0b1630]"
+                        <article
+                          className={`rounded-2xl border p-5 text-left shadow-sm ${item.highlight
+                              ? "border-[#e30613] bg-red-50"
+                              : "border-slate-200 bg-white"
                             }`}
-                          >
-                            {item.added}
-                          </span>
-                        </div>
-
-                        <div className="mt-2.5 flex items-baseline gap-6">
-                          <div>
-                            <b className="block text-2xl font-extrabold leading-none text-[#0b1630]">
-                              {item.dealers}
-                            </b>
-                            <span className="mt-1 block text-[11px] font-medium text-slate-500">
-                              dealer groups
+                        >
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="font-hand text-xl font-bold text-[#e30613]">
+                              {item.year}
                             </span>
-                          </div>
-                          <div>
-                            <b className="block text-2xl font-extrabold leading-none text-[#e30613]">
-                              {item.branches}
-                            </b>
-                            <span className="mt-1 block text-[11px] font-medium text-slate-500">
-                              branches
-                            </span>
-                          </div>
-                        </div>
-
-                        <div className="mt-3.5 flex flex-wrap gap-1.5">
-                          {item.tags.map((tag) => (
                             <span
-                              key={tag}
-                              className="rounded-full bg-[#f4f5f8] px-2.5 py-1 text-[10px] font-semibold text-slate-700"
+                              className={`rounded-full px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider ${item.highlight
+                                  ? "bg-[#e30613] text-white"
+                                  : "bg-[#f4f5f8] text-[#0b1630]"
+                                }`}
                             >
-                              {tag}
+                              {item.added}
                             </span>
-                          ))}
-                          {item.more && (
-                            <span className="rounded-full bg-red-50 px-2.5 py-1 text-[10px] font-bold text-[#e30613]">
-                              {item.more}
-                            </span>
-                          )}
-                        </div>
+                          </div>
 
-                        <div className="mt-4 rounded-xl border border-slate-200 bg-[#f4f5f8] p-3.5">
-                          <span className="inline-block rounded-full bg-white px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-[#0b1630]">
-                            {item.tagLabel}
-                          </span>
-                          <h3 className="m-0! mt-1.5! font-hand text-lg! text-[#0b1630]!">
-                            {item.title}
-                          </h3>
-                          <p className="m-0! mt-1! text-xs leading-5 text-slate-600!">
-                            {item.copy}
-                          </p>
-                        </div>
-                      </article>
-</Reveal>
+                          <div className="mt-2.5 flex items-baseline gap-6">
+                            <div>
+                              <b className="block text-2xl font-extrabold leading-none text-[#0b1630]">
+                                {item.dealers}
+                              </b>
+                              <span className="mt-1 block text-[11px] font-medium text-slate-500">
+                                dealer groups
+                              </span>
+                            </div>
+                            <div>
+                              <b className="block text-2xl font-extrabold leading-none text-[#e30613]">
+                                {item.branches}
+                              </b>
+                              <span className="mt-1 block text-[11px] font-medium text-slate-500">
+                                branches
+                              </span>
+                            </div>
+                          </div>
+
+                          <div className="mt-3.5 flex flex-wrap gap-1.5">
+                            {item.tags.map((tag) => (
+                              <span
+                                key={tag}
+                                className="rounded-full bg-[#f4f5f8] px-2.5 py-1 text-[10px] font-semibold text-slate-700"
+                              >
+                                {tag}
+                              </span>
+                            ))}
+                            {item.more && (
+                              <span className="rounded-full bg-red-50 px-2.5 py-1 text-[10px] font-bold text-[#e30613]">
+                                {item.more}
+                              </span>
+                            )}
+                          </div>
+
+                          <div className="mt-4 rounded-xl border border-slate-200 bg-[#f4f5f8] p-3.5">
+                            <span className="inline-block rounded-full bg-white px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-[#0b1630]">
+                              {item.tagLabel}
+                            </span>
+                            <h3 className="m-0! mt-1.5! font-hand text-lg! text-[#0b1630]!">
+                              {item.title}
+                            </h3>
+                            <p className="m-0! mt-1! text-xs leading-5 text-slate-600!">
+                              {item.copy}
+                            </p>
+                          </div>
+                        </article>
+                      </Reveal>
                     </div>
                   </div>
                 );

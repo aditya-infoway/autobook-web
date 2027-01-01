@@ -26,9 +26,9 @@ import {
 import { AppLink } from "../components/Link";
 
 // ---- Change these to your real details ----
-const SUPPORT_PHONE = "1800 000 0000";
-const SUPPORT_EMAIL = "support@autobook.in";
-const WHATSAPP_NUMBER = "910000000000"; // country code + number, no + or spaces
+const SUPPORT_PHONE = "+91 90815 40775";
+const SUPPORT_EMAIL = "autobook39@gmail.com";
+const WHATSAPP_NUMBER = "+91 90815 40775"; // country code + number, no + or spaces
 const SUPPORT_HOURS = "Monday to Saturday, 10 am to 7 pm";
 
 const ways: { icon: LucideIcon; title: string; line: string; note: string; href: string }[] = [

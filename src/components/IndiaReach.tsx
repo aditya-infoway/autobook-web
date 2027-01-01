@@ -58,7 +58,7 @@ export function IndiaReach() {
               ● BUILT FOR INDIA’S DEALERSHIPS
             </p>
             <p className="m-0 mt-3 text-8xl font-extrabold leading-none text-[#101d3d] md:text-9xl">
-              50<span className="text-[#e30613]">+</span>
+              73<span className="text-[#e30613]">+</span>
             </p>
             <p className="m-0 text-3xl font-extrabold text-[#101d3d]">registered businesses</p>
             <p className="m-0 mt-2 font-hand text-4xl font-bold text-[#101d3d]">

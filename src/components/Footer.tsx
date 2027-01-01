@@ -27,9 +27,13 @@ import type { RouteKey } from "../types/routes";
 import { companyLinks, industryLinks, moduleLinks } from "../data/navigation";
 
 // Change these to your real details.
-const CONTACT_EMAIL = "hello@autobook.in";
-const CONTACT_PHONE = "+91 00000 00000";
-const CONTACT_CITY = "Ahmedabad, Gujarat, India";
+const CONTACT_EMAIL = "autobook39@gmail.com";
+const CONTACT_PHONE = "+91 90815 40775";
+const CONTACT_ADDRESS = [
+  "TF 318-319, AppleWood Prime,",
+  "Opp. Moti Place Township,",
+  "Junagadh, Gujarat, India",
+];
 
 const platformLinks: { label: string; route: RouteKey }[] = [
   { label: "Platform overview", route: "platform" },
@@ -110,7 +114,18 @@ export function Footer() {
               </li>
               <li className="flex items-start gap-2.5">
                 <MapPin size={16} className="mt-0.5 shrink-0 text-[#e30613]" />
-                <span>{CONTACT_CITY}</span>
+                <a
+                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(CONTACT_ADDRESS.join(" "))}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-slate-300! no-underline hover:text-white!"
+                >
+                  {CONTACT_ADDRESS.map((line) => (
+                    <span key={line} className="block leading-6">
+                      {line}
+                    </span>
+                  ))}
+                </a>
               </li>
             </ul>
           </div>
