@@ -1,21 +1,28 @@
 import type { RouteKey } from "../types/routes";
 
-export const platformLinks: { label: string; route: RouteKey }[] = [
-  { label: "Platform overview", route: "platform" },
-  { label: "Customer 360°", route: "customer-360" },
-  { label: "Analytics & AI", route: "analytics-ai" },
+export const moduleLinks: { label: string; route: RouteKey }[] = [
+  { label: "Sales & CRM", route: "mod-sales-crm" },
+  { label: "Purchase & Inventory", route: "mod-purchase-inventory" },
+  { label: "Finance & Banking", route: "mod-finance-banking" },
+  { label: "Service & Workshop", route: "mod-service-workshop" },
+  { label: "Vehicle & Gate", route: "mod-vehicle-gate" },
+  { label: "HR & Payroll", route: "mod-hr-payroll" },
 ];
-export const solutionLinks: { label: string; route: RouteKey }[] = [
-  { label: "Sales & CRM", route: "sales-crm" },
-  { label: "Workshop management", route: "workshop" },
-  { label: "Dealer leadership", route: "leadership" },
+
+export const industryLinks: { label: string; route: RouteKey }[] = [
+  { label: "Car Dealership", route: "ind-car" },
+  { label: "Two Wheeler Dealer", route: "ind-two-wheeler" },
+  { label: "EV Dealer", route: "ind-ev" },
+  { label: "Commercial Dealer", route: "ind-commercial" },
 ];
+
 export const companyLinks: { label: string; route: RouteKey }[] = [
-  { label: "Our story", route: "company" },
+  { label: "About us", route: "company" },
   { label: "Careers", route: "careers" },
   { label: "Security", route: "security" },
   { label: "Help & support", route: "support" },
 ];
+
 export const brandLogos = [
   "suzuki",
   "honda",
