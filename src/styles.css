@@ -327,7 +327,7 @@ body {
   margin: 0;
   color: var(--ink);
   font-family: "DM Sans", sans-serif;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 .container {
@@ -441,16 +441,14 @@ p {
   height: 76px;
   background: var(--navy);
   border-top: 3px solid var(--red);
-  position: fixed;
+  position: sticky;
   top: 0;
-  left: 0;
-  right: 0;
   width: 100%;
-  z-index: 100;
+  z-index: 1000;
   box-shadow: 0 6px 25px #06112620;
 }
 .page-shell {
-  padding-top: 76px;
+  padding-top: 0;
 }
 
 .nav {
@@ -2473,7 +2471,7 @@ body.nav-sidebar-open {
     height: 66px;
   }
   .page-shell {
-    padding-top: 66px;
+    padding-top: 0;
   }
 
   .brand {
@@ -2900,4 +2898,22 @@ h3,
   .quote-card p {
     font-size: 16px;
   }
+}
+/* mobile sidebar: rounded left corners, soft shadow, clearer close button */
+.mobile-sidebar {
+  border-radius: 28px 0 0 28px !important;
+  overflow: hidden !important;
+  box-shadow: -14px 0 36px rgba(11, 22, 48, 0.28) !important;
+}
+.mobile-sidebar-head {
+  border-radius: 28px 0 0 0 !important;
+}
+.mobile-sidebar-close {
+  color: #ffffff !important;
+  background: rgba(255, 255, 255, 0.14) !important;
+  border-radius: 12px !important;
+}
+.nav-links--mobile a,
+.nav-links--mobile button {
+  border-radius: 14px !important;
 }
