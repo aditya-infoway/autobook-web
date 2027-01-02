@@ -6,10 +6,7 @@ import {
   BookOpen,
   CarFront,
   ChevronDown,
-  ChevronRight,
   Clock,
-  Headphones,
-  House,
   Landmark,
   Languages,
   LifeBuoy,
@@ -26,14 +23,20 @@ import {
 import { AppLink } from "../components/Link";
 
 // ---- Change these to your real details ----
-const SUPPORT_PHONE = "+91 90815 40775";
+const SUPPORT_PHONE = "+91 9081540775";
 const SUPPORT_EMAIL = "autobook39@gmail.com";
-const WHATSAPP_NUMBER = "+91 90815 40775"; // country code + number, no + or spaces
+const WHATSAPP_NUMBER = "919081540775"; // country code + number, no + or spaces
 const SUPPORT_HOURS = "Monday to Saturday, 10 am to 7 pm";
 
-const ways: { icon: LucideIcon; title: string; line: string; note: string; href: string }[] = [
+function getWhatsAppUrl(text?: string) {
+  const digitsOnly = WHATSAPP_NUMBER.replace(/\D/g, "");
+  if (!text) return `https://wa.me/${digitsOnly}`;
+  return `https://wa.me/${digitsOnly}?text=${encodeURIComponent(text)}`;
+}
+
+const ways: { icon: LucideIcon; title: string; line: string; note: string; href: string; external?: boolean }[] = [
   { icon: Phone, title: "Call us", line: SUPPORT_PHONE, note: SUPPORT_HOURS, href: `tel:${SUPPORT_PHONE.replace(/\s/g, "")}` },
-  { icon: MessageCircle, title: "WhatsApp", line: "Send a message and a screenshot", note: "Fastest for how-to questions", href: `https://wa.me/${WHATSAPP_NUMBER}` },
+  { icon: MessageCircle, title: "WhatsApp", line: "Send a message and a screenshot", note: "Fastest for how-to questions", href: getWhatsAppUrl(), external: true },
   { icon: Mail, title: "Email", line: SUPPORT_EMAIL, note: "For anything that needs files", href: `mailto:${SUPPORT_EMAIL}` },
   { icon: Lock, title: "Dealer login", line: "Open your AutoBook account", note: "Raise and track requests", href: "#" },
 ];
@@ -149,12 +152,11 @@ export function SupportPage() {
       `How urgent: ${form.urgency}`,
       `What is happening: ${form.message}`,
     ].join("\n");
-    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+    window.open(getWhatsAppUrl(text), "_blank", "noopener,noreferrer");
   };
 
   return (
     <div className="bg-white text-[#0b1630]">
-      
       {/* 1. HERO — white */}
       <section className="bg-white px-4 py-14 md:py-20">
         <div className="mx-auto max-w-3xl text-center">
@@ -190,10 +192,12 @@ export function SupportPage() {
             </div>
           </Reveal>
           <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-            {ways.map(({ icon: Icon, title, line, note, href }, i) => (
+            {ways.map(({ icon: Icon, title, line, note, href, external }, i) => (
               <Reveal key={title} delay={i * 80}>
                 <a
                   href={href}
+                  target={external ? "_blank" : undefined}
+                  rel={external ? "noopener noreferrer" : undefined}
                   className="group box-border flex-1 rounded-2xl border border-solid border-slate-200 bg-white p-4 text-left no-underline transition duration-300 hover:-translate-y-1 hover:border-[#e30613] hover:shadow-md sm:p-5"
                 >
                   <span className="grid size-10 place-items-center rounded-full bg-red-50 text-[#e30613] transition duration-300 group-hover:bg-[#e30613] group-hover:text-white">
@@ -430,7 +434,12 @@ export function SupportPage() {
               </h2>
               <p className="m-0! mt-3! text-sm leading-6 text-slate-600!">
                 Something else? Call {SUPPORT_PHONE} or{" "}
-                <a href={`https://wa.me/${WHATSAPP_NUMBER}`} className="font-bold text-[#e30613]!">
+                <a
+                  href={getWhatsAppUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-bold text-[#e30613]!"
+                >
                   message us on WhatsApp
                 </a>
                 .

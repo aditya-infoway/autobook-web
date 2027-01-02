@@ -28,7 +28,7 @@ import { companyLinks, industryLinks, moduleLinks } from "../data/navigation";
 
 // Change these to your real details.
 const CONTACT_EMAIL = "autobook39@gmail.com";
-const CONTACT_PHONE = "+91 90815 40775";
+const CONTACT_PHONE = "+9190815 40775";
 const CONTACT_ADDRESS = [
   "TF 318-319, AppleWood Prime,",
   "Opp. Moti Place Township,",

@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import type { FormEvent } from "react";
 import {
@@ -17,15 +18,22 @@ import {
   User,
 } from "lucide-react";
 import { AppLink } from "../components/Link";
+import { apiCreate } from "../api";
 
 // Change these to your real details.
-const CONTACT_EMAIL = "hello@autobook.in";
-const CONTACT_PHONE = "+91 00000 00000";
-const WHATSAPP_NUMBER = "910000000000"; // country code + number, digits only
-const CONTACT_CITY = "Ahmedabad, Gujarat, India";
+const CONTACT_EMAIL = "autobook39@gmail.com";
+const CONTACT_PHONE = "+919081540775";
+const WHATSAPP_NUMBER = "919081540775 ";
+const CONTACT_CITY = "TF 318-319 AppleWood prime,opp Moti Place Towenship,Junagadh,gujrat,India";
 const CONTACT_HOURS = "Mon to Sat, 10:00 am to 7:00 pm";
 
-const dealerTypes = ["Car dealership", "Two wheeler dealer", "EV dealer", "Commercial vehicle dealer", "Other"];
+const dealerTypes = [
+  "Car dealership",
+  "Two wheeler dealer",
+  "EV dealer",
+  "Commercial vehicle dealer",
+  "Other",
+];
 
 const cards = [
   { icon: Phone, title: "Call us", value: CONTACT_PHONE, href: `tel:${CONTACT_PHONE.replace(/\s/g, "")}` },
@@ -38,32 +46,66 @@ const inputClass =
   "box-border w-full min-w-0 rounded-xl border border-solid border-slate-300 bg-white px-4 py-3 text-sm text-[#0b1630] outline-none transition focus:border-[#e30613]";
 
 export function ContactPage() {
-  const [form, setForm] = useState({ name: "", phone: "", email: "", type: dealerTypes[0], message: "" });
+  const [form, setForm] = useState({
+    name: "",
+    phone: "",
+    email: "",
+    type: dealerTypes[0],
+    message: "",
+  });
+
   const [sent, setSent] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
 
-  const set = (key: keyof typeof form) => (e: { target: { value: string } }) =>
+  const set = (key: keyof typeof form) => (e: { target: { value: string } }) => {
     setForm((f) => ({ ...f, [key]: e.target.value }));
+  };
 
-  // The form opens the visitor's email app with everything filled in.
-  const submit = (e: FormEvent) => {
+  // Submit Book Demo request to backend
+  const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const body = [
-      `Name: ${form.name}`,
-      `Phone: ${form.phone}`,
-      `Email: ${form.email}`,
-      `Business: ${form.type}`,
-      "",
-      form.message,
-    ].join("\n");
-    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
-      "Demo request from " + form.name,
-    )}&body=${encodeURIComponent(body)}`;
-    setSent(true);
+
+    if (submitting) return;
+
+    setSubmitting(true);
+    setSent(false);
+    setErrorMessage("");
+
+    try {
+      const demoData = {
+        name: form.name.trim(),
+        phone: form.phone.trim(),
+        email: form.email.trim(),
+        type: form.type,
+        message: form.message.trim(),
+      };
+
+      // Save Book Demo request in PostgreSQL
+      await apiCreate("/api/bookdemo", demoData);
+
+      setSent(true);
+
+      setForm({
+        name: "",
+        phone: "",
+        email: "",
+        type: dealerTypes[0],
+        message: "",
+      });
+    } catch (error) {
+      setErrorMessage(
+        error instanceof Error
+          ? error.message
+          : "Failed to submit demo request. Please try again.",
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
     <div className="bg-white text-[#0b1630]">
-      
       
       {/* hero */}
       <section className="bg-white px-4 py-14 text-center md:py-20">
@@ -170,15 +212,25 @@ export function ContactPage() {
                 <textarea rows={4} value={form.message} onChange={set("message")} placeholder="Tell us what you need" className={inputClass} />
               </label>
             </div>
+
             <button
               type="submit"
-              className="mt-5 inline-flex cursor-pointer items-center gap-2 rounded-full border-0 bg-[#e30613] px-7 py-3.5 text-sm font-bold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#c80510]"
+              disabled={submitting}
+              className="mt-5 inline-flex cursor-pointer items-center gap-2 rounded-full border-0 bg-[#e30613] px-7 py-3.5 text-sm font-bold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#c80510] disabled:cursor-not-allowed disabled:opacity-60"
             >
-              <Send size={16} /> Send message
+              <Send size={16} />
+              {submitting ? "Submitting..." : "Send message"}
             </button>
+
             {sent && (
-              <p className="m-0! mt-3! text-xs text-slate-600!">
-                Your email app should open with the message ready. Press send there and we will reply soon.
+              <p className="m-0! mt-3! text-xs text-green-700!">
+                Your demo request has been submitted successfully. We will contact you soon!
+              </p>
+            )}
+
+            {errorMessage && (
+              <p className="m-0! mt-3! text-xs text-red-600!">
+                {errorMessage}
               </p>
             )}
           </form>

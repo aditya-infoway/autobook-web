@@ -2,11 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, X } from "lucide-react";
 
 const WHATSAPP_CONTACTS = [
-  {
-    label: "Sales & support",
-    display: "+91 70691 37473",
-    href: "https://wa.me/917069137473",
-  },
+ 
   {
     label: "Helpline",
     display: "+91 90815 40775",
